@@ -673,7 +673,6 @@
                 <p>ivan@example.com</p>
             </div>
 
-            <!-- FCM Секция -->
             <div class="config-panel">
                 <h3>Firebase Cloud Messaging (FCM)</h3>
                 <div id="fcmStatus">
@@ -691,7 +690,6 @@
                 <p style="font-size: 11px; color: gray; margin-top: 8px;">FCM: Уведомления работают через Service Worker. Токен генерируется при первом запуске.</p>
             </div>
 
-            <!-- Remote Config Секция -->
             <div class="config-panel">
                 <h3>Firebase Remote Config</h3>
                 <div class="config-row">
@@ -713,7 +711,6 @@
                 <p style="font-size: 11px; color: gray; margin-top: 8px;">Remote Config: параметры загружаются с сервера и изменяют интерфейс</p>
             </div>
 
-            <!-- Firestore Секция -->
             <div class="config-panel">
                 <h3>Cloud Firestore</h3>
                 <div class="config-row">
@@ -884,7 +881,7 @@
         }, 1000);
     }
 
-    // FCM с Service Worker (исправленная версия)
+    // FCM с Service Worker (исправленная версия - использует отдельный файл sw.js)
     let notificationPermission = false;
     let fcmToken = null;
     let swRegistration = null;
@@ -892,80 +889,6 @@
     function generateFCMToken() {
         return 'fcm_' + Math.random().toString(36).substr(2, 16) + '_' + Date.now();
     }
-
-    // Код Service Worker как строка (будет создан через createObjectURL)
-    const swCode = `
-        self.addEventListener('install', function(event) {
-            console.log('[Service Worker] Installing...');
-            self.skipWaiting();
-        });
-
-        self.addEventListener('activate', function(event) {
-            console.log('[Service Worker] Activating...');
-            event.waitUntil(clients.claim());
-        });
-
-        self.addEventListener('push', function(event) {
-            console.log('[Service Worker] Push received:', event);
-            
-            let data = {
-                title: 'Новое уведомление',
-                body: 'У вас новое сообщение',
-                icon: 'https://fonts.gstatic.com/s/i/googlematerialicons/directions_car/v20/24px.svg',
-                badge: 'https://fonts.gstatic.com/s/i/googlematerialicons/directions_car/v20/24px.svg'
-            };
-            
-            if (event.data) {
-                try {
-                    const parsed = event.data.json();
-                    if (parsed.title) data.title = parsed.title;
-                    if (parsed.body) data.body = parsed.body;
-                    if (parsed.icon) data.icon = parsed.icon;
-                    if (parsed.badge) data.badge = parsed.badge;
-                } catch(e) {
-                    data.body = event.data.text();
-                }
-            }
-            
-            const options = {
-                body: data.body,
-                icon: data.icon,
-                badge: data.badge,
-                vibrate: [200, 100, 200],
-                requireInteraction: true,
-                data: {
-                    url: '/',
-                    ...data
-                }
-            };
-            
-            event.waitUntil(
-                self.registration.showNotification(data.title, options)
-            );
-        });
-
-        self.addEventListener('notificationclick', function(event) {
-            console.log('[Service Worker] Notification click:', event);
-            event.notification.close();
-            
-            const urlToOpen = event.notification.data?.url || '/';
-            
-            event.waitUntil(
-                clients.matchAll({type: 'window', includeUncontrolled: true})
-                    .then(function(clientList) {
-                        for (let i = 0; i < clientList.length; i++) {
-                            const client = clientList[i];
-                            if (client.url.includes(window.location.origin) && 'focus' in client) {
-                                return client.focus();
-                            }
-                        }
-                        if (clients.openWindow) {
-                            return clients.openWindow(urlToOpen);
-                        }
-                    })
-            );
-        });
-    `;
 
     async function registerServiceWorker() {
         if (!('serviceWorker' in navigator)) {
@@ -975,13 +898,8 @@
         }
         
         try {
-            // Создаём временный URL для Service Worker
-            const blob = new Blob([swCode], { type: 'application/javascript' });
-            const swUrl = URL.createObjectURL(blob);
-            
-            const registration = await navigator.serviceWorker.register(swUrl);
-            URL.revokeObjectURL(swUrl);
-            
+            // Регистрируем Service Worker из отдельного файла sw.js
+            const registration = await navigator.serviceWorker.register('./sw.js');
             swRegistration = registration;
             console.log('Service Worker registered successfully:', registration);
             updateSWStatus('success', 'Service Worker зарегистрирован');
@@ -1023,11 +941,9 @@
         }
         
         try {
-            // Проверяем существующую подписку
             let subscription = await swRegistration.pushManager.getSubscription();
             
             if (!subscription) {
-                // Создаём новую подписку (без VAPID для тестов)
                 subscription = await swRegistration.pushManager.subscribe({
                     userVisibleOnly: true
                 });
@@ -1052,7 +968,6 @@
             return;
         }
         
-        // Проверяем HTTPS
         if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
             showSnackbar('Для уведомлений требуется HTTPS соединение');
             return;
@@ -1090,7 +1005,6 @@
         
         showSnackbar('FCM: Разрешение получено! Токен: ' + fcmToken.substring(0, 20) + '...');
         
-        // Регистрируем Service Worker и подписываемся на push
         await registerServiceWorker();
         const pushSubscription = await subscribeToPush();
         
@@ -1099,13 +1013,10 @@
             showSnackbar('FCM: Push-подписка оформлена (onNewToken)');
         }
         
-        // Сохраняем токен в localStorage
         localStorage.setItem('fcm_token', fcmToken);
-        localStorage.setItem('push_endpoint', pushSubscription?.endpoint || 'none');
     }
 
     function showPushNotification(title, body, data = {}) {
-        // Отправляем через Service Worker если он есть
         if (swRegistration && swRegistration.active) {
             // Симулируем получение push-сообщения через Service Worker
             swRegistration.active.postMessage({
@@ -1114,26 +1025,14 @@
                 body: body,
                 data: data
             });
-            
-            // Также показываем через Notification API для надёжности
-            if (Notification.permission === 'granted') {
-                const notification = new Notification(title, {
-                    body: body,
-                    icon: 'https://fonts.gstatic.com/s/i/googlematerialicons/directions_car/v20/24px.svg',
-                    badge: 'https://fonts.gstatic.com/s/i/googlematerialicons/directions_car/v20/24px.svg'
-                });
-                notification.onclick = () => {
-                    window.focus();
-                    notification.close();
-                };
-            }
-            
-            console.log('[FCM] onMessageReceived (simulated):', { title, body, data });
-        } else if (Notification.permission === 'granted') {
-            // Fallback на обычное уведомление
+        }
+        
+        // Также показываем через Notification API для надёжности
+        if (Notification.permission === 'granted') {
             const notification = new Notification(title, {
                 body: body,
-                icon: 'https://fonts.gstatic.com/s/i/googlematerialicons/directions_car/v20/24px.svg'
+                icon: 'https://fonts.gstatic.com/s/i/googlematerialicons/directions_car/v20/24px.svg',
+                badge: 'https://fonts.gstatic.com/s/i/googlematerialicons/directions_car/v20/24px.svg'
             });
             notification.onclick = () => {
                 window.focus();
@@ -1141,7 +1040,7 @@
             };
         }
         
-        // Показываем внутри приложения
+        console.log('[FCM] onMessageReceived:', { title, body, data });
         showInAppNotification(title, body);
     }
 
@@ -1365,7 +1264,6 @@
         const favoritesCountEl = document.getElementById('favoritesCount');
         if (favoritesCountEl) favoritesCountEl.textContent = favCount;
         
-        // Проверяем разрешение на уведомления при загрузке профиля
         if (Notification.permission === 'granted' && !notificationPermission) {
             notificationPermission = true;
             setupNotifications();
@@ -1433,7 +1331,6 @@
         loadFavoritesFromCloud();
         loadRemoteConfig();
         
-        // Обработчики событий
         const carListEl = document.getElementById('carList');
         if (carListEl) {
             carListEl.addEventListener('click', (e) => {
@@ -1485,7 +1382,6 @@
             });
         });
 
-        // FCM кнопки
         const requestPushBtn = document.getElementById('requestPushPermBtn');
         if (requestPushBtn) {
             requestPushBtn.addEventListener('click', requestNotificationPermission);
@@ -1496,7 +1392,6 @@
             testPushBtn.addEventListener('click', testPushMessage);
         }
         
-        // Remote Config кнопки
         const toggleSwitch = document.getElementById('showDiscountsToggle');
         if (toggleSwitch) {
             toggleSwitch.addEventListener('click', () => {
@@ -1534,7 +1429,6 @@
             });
         }
 
-        // Поиск
         let searchTimeout;
         const searchInput = document.getElementById('searchInput');
         if (searchInput) {
@@ -1544,7 +1438,6 @@
             });
         }
 
-        // Иконки
         const searchIconBtn = document.getElementById('searchIconBtn');
         if (searchIconBtn) {
             searchIconBtn.addEventListener('click', () => {
@@ -1576,20 +1469,17 @@
             });
         }
 
-        // Маршрут
         const buildRouteBtn = document.getElementById('buildRouteBtn');
         if (buildRouteBtn) buildRouteBtn.addEventListener('click', buildRoute);
         
         const clearRouteBtn = document.getElementById('clearRouteBtn');
         if (clearRouteBtn) clearRouteBtn.addEventListener('click', clearRoute);
 
-        // Автоматическая регистрация Service Worker при загрузке
         registerServiceWorker();
         
         renderCars();
         initMap();
         
-        // Проверка HTTPS
         if (location.protocol !== 'https:' && location.hostname !== 'localhost') {
             showSnackbar('⚠️ Для работы push-уведомлений требуется HTTPS');
         }
