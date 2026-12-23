@@ -25,7 +25,15 @@ jobs:
           node-version: 20
           cache: npm
 
-      - run: npm ci
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            echo "::warning::package-lock.json missing, falling back to npm install"
+            npm install
+          fi
+
       - run: npm run build
 
       - uses: actions/upload-pages-artifact@v3
