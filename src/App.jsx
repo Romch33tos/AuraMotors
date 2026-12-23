@@ -1,9 +1,15 @@
+import Header from './components/Header.jsx'
+import Hero from './components/Hero.jsx'
+
 export default function App() {
+  const handleOpenModal = (title) => {
+    console.log('openModal:', title)
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center">
-      <h1 className="font-display font-extrabold text-3xl text-brand-ink">
-        AURA MOTORS — проект инициализирован
-      </h1>
+    <div className="antialiased selection:bg-brand-accent selection:text-white">
+      <Header onOpenModal={handleOpenModal} />
+      <Hero onOpenModal={handleOpenModal} />
     </div>
   )
 }
