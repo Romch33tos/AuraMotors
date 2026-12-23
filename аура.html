@@ -4,9 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AURA MOTORS — Официальный дилер премиальных автомобилей</title>
-    <!-- Подключение Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Шрифты Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
@@ -20,11 +18,13 @@
                     },
                     colors: {
                         brand: {
-                            dark: '#0A0D12',
-                            card: '#131822',
-                            accent: '#E11D48', // Благородный малиново-красный акцент
-                            accentHover: '#BE123C',
-                            muted: '#94A3B8'
+                            dark: '#F1F5F9',
+                            card: '#FFFFFF',
+                            accent: '#3B82F6',
+                            accentHover: '#2563EB',
+                            muted: '#64748B',
+                            ink: '#1E293B',
+                            soft: '#E2E8F0'
                         }
                     }
                 }
@@ -32,103 +32,74 @@
         }
     </script>
     <style>
-        body {
-            background-color: #0A0D12;
-            color: #F8FAFC;
-        }
-        /* Кастомный скроллбар */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0A0D12;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #1E293B;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #334155;
-        }
-        /* Стилизация ползунков калькулятора */
-        input[type=range] {
-            -webkit-appearance: none;
-            background: transparent;
-        }
+        body { background-color: #F1F5F9; color: #1E293B; }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #E2E8F0; }
+        ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+        input[type=range] { -webkit-appearance: none; background: transparent; }
         input[type=range]::-webkit-slider-thumb {
-            -webkit-appearance: none;
-            height: 20px;
-            width: 20px;
-            border-radius: 50%;
-            background: #E11D48;
-            cursor: pointer;
-            margin-top: -8px;
-            box-shadow: 0 0 10px rgba(225, 29, 72, 0.5);
+            -webkit-appearance: none; height: 20px; width: 20px; border-radius: 50%;
+            background: #3B82F6; cursor: pointer; margin-top: -8px;
+            box-shadow: 0 0 10px rgba(59,130,246,0.45); border: 2px solid #FFFFFF;
         }
         input[type=range]::-webkit-slider-runnable-track {
-            width: 100%;
-            height: 4px;
-            cursor: pointer;
-            background: #334155;
-            border-radius: 2px;
+            width: 100%; height: 4px; cursor: pointer; background: #CBD5E1; border-radius: 2px;
         }
+        .field-error { border-color: #DC2626 !important; box-shadow: 0 0 0 3px rgba(220,38,38,0.12); }
+        .error-text { color: #DC2626; font-size: 11px; margin-top: 4px; display: none; }
+        .error-text.show { display: block; }
     </style>
 </head>
 <body class="antialiased selection:bg-brand-accent selection:text-white">
 
-    <!-- Всплывающее уведомление (вместо alert) -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-card border border-slate-700 text-white px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3">
-        <div class="w-8 h-8 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0">
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-brand-card border border-brand-soft text-brand-ink px-6 py-4 rounded-xl shadow-2xl flex items-center gap-3">
+        <div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
         </div>
         <div>
             <h4 class="font-semibold text-sm" id="toast-title">Заявка принята!</h4>
-            <p class="text-xs text-slate-400" id="toast-desc">Персональный менеджер свяжется с вами в течение 10 минут.</p>
+            <p class="text-xs text-brand-muted" id="toast-desc">Персональный менеджер свяжется с вами в течение 10 минут.</p>
         </div>
     </div>
 
-    <!-- Шапка сайта (Header) -->
-    <header class="fixed top-0 left-0 right-0 z-40 bg-brand-dark/80 backdrop-blur-md border-b border-white/5">
+    <header class="fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur-md border-b border-brand-soft">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-20">
-                <!-- Логотип -->
                 <a href="#" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-accent to-rose-800 flex items-center justify-center shadow-lg shadow-brand-accent/20 group-hover:scale-105 transition-transform">
+                    <div class="w-10 h-10 rounded-lg bg-gradient-to-br from-brand-accent to-blue-700 flex items-center justify-center shadow-lg shadow-blue-500/20 group-hover:scale-105 transition-transform">
                         <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                         </svg>
                     </div>
                     <div>
-                        <span class="font-display font-extrabold text-xl tracking-wider text-white block leading-none">AURA</span>
-                        <span class="text-[10px] tracking-[0.25em] text-slate-400 uppercase block mt-0.5">Motors</span>
+                        <span class="font-display font-extrabold text-xl tracking-wider text-brand-ink block leading-none">AURA</span>
+                        <span class="text-[10px] tracking-[0.25em] text-brand-muted uppercase block mt-0.5">Motors</span>
                     </div>
                 </a>
 
-                <!-- Навигация (Десктоп) -->
-                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-                    <a href="#catalog" class="hover:text-white transition-colors">Модельный ряд</a>
-                    <a href="#tradein" class="hover:text-white transition-colors">Трейд-ин</a>
-                    <a href="#calculator" class="hover:text-white transition-colors">Кредит 0.1%</a>
-                    <a href="#about" class="hover:text-white transition-colors">О салоне</a>
-                    <a href="#contacts" class="hover:text-white transition-colors">Контакты</a>
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#catalog" class="hover:text-brand-accent transition-colors">Модельный ряд</a>
+                    <a href="#tradein" class="hover:text-brand-accent transition-colors">Трейд-ин</a>
+                    <a href="#calculator" class="hover:text-brand-accent transition-colors">Кредит 0.1%</a>
+                    <a href="#about" class="hover:text-brand-accent transition-colors">О салоне</a>
+                    <a href="#contacts" class="hover:text-brand-accent transition-colors">Контакты</a>
                 </nav>
 
-                <!-- Контакты и кнопка -->
                 <div class="hidden sm:flex items-center gap-5">
                     <div class="text-right">
-                        <a href="tel:+78005553535" class="text-sm font-semibold text-white hover:text-brand-accent transition-colors block">+7 (800) 555-35-35</a>
-                        <span class="text-xs text-emerald-400 flex items-center justify-end gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <a href="tel:88002500707" class="text-sm font-semibold text-brand-ink hover:text-brand-accent transition-colors block">8 800 250-07-07</a>
+                        <span class="text-xs text-emerald-600 flex items-center justify-end gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                             Открыто до 22:00
                         </span>
                     </div>
-                    <button onclick="openModal('Обратный звонок')" class="bg-white/10 hover:bg-white/15 text-white text-sm font-medium px-4 py-2.5 rounded-lg border border-white/10 transition-all">
+                    <button onclick="openModal('Обратный звонок')" class="bg-brand-accent/10 hover:bg-brand-accent/15 text-brand-accent text-sm font-medium px-4 py-2.5 rounded-lg border border-brand-accent/20 transition-all">
                         Заказать звонок
                     </button>
                 </div>
 
-                <!-- Бургер меню для мобильных -->
-                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-300 hover:text-white">
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-slate-600 hover:text-brand-accent">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                     </svg>
@@ -136,105 +107,103 @@
             </div>
         </div>
 
-        <!-- Мобильное меню -->
-        <div id="mobile-menu" class="hidden md:hidden bg-brand-card border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
-            <a href="#catalog" class="block py-2 text-slate-300 hover:text-white font-medium">Модельный ряд</a>
-            <a href="#tradein" class="block py-2 text-slate-300 hover:text-white font-medium">Трейд-ин</a>
-            <a href="#calculator" class="block py-2 text-slate-300 hover:text-white font-medium">Кредит 0.1%</a>
-            <a href="#contacts" class="block py-2 text-slate-300 hover:text-white font-medium">Контакты</a>
-            <div class="pt-3 border-t border-white/10 flex flex-col gap-3">
-                <a href="tel:+78005553535" class="text-base font-bold text-white">+7 (800) 555-35-35</a>
-                <button onclick="openModal('Запись с мобильного')" class="w-full bg-brand-accent text-white py-2.5 rounded-lg font-medium">Заказать звонок</button>
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-soft px-4 pt-2 pb-6 space-y-3">
+            <a href="#catalog" class="block py-2 text-slate-600 hover:text-brand-accent font-medium">Модельный ряд</a>
+            <a href="#tradein" class="block py-2 text-slate-600 hover:text-brand-accent font-medium">Трейд-ин</a>
+            <a href="#calculator" class="block py-2 text-slate-600 hover:text-brand-accent font-medium">Кредит 0.1%</a>
+            <a href="#contacts" class="block py-2 text-slate-600 hover:text-brand-accent font-medium">Контакты</a>
+            <div class="pt-3 border-t border-brand-soft flex flex-col gap-3">
+                <a href="tel:88002500707" class="text-base font-bold text-brand-ink">8 800 250-07-07</a>
+                <button onclick="openModal('Запись с мобильного')" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white py-2.5 rounded-lg font-medium">Заказать звонок</button>
             </div>
         </div>
     </header>
 
-    <!-- Первый экран (Hero Section) -->
     <section class="relative min-h-screen flex items-center pt-20 overflow-hidden">
-        <!-- Фоновое изображение -->
         <div class="absolute inset-0 z-0">
-            <img src="https://images.unsplash.com/photo-1758025541713-a389a32d6c9e?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" 
-                 alt="Шоурум AURA MOTORS" 
-                 class="w-full h-full object-cover object-center opacity-45 scale-105">
-            <!-- Градиентная виньетка для читаемости текста -->
-            <div class="absolute inset-0 bg-gradient-to-r from-brand-dark via-brand-dark/85 to-transparent"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark via-transparent to-brand-dark/60"></div>
+            <img src="images/hero.jpg"
+                 alt="Шоурум AURA MOTORS"
+                 class="w-full h-full object-cover object-center opacity-55 scale-105"
+                 onerror="this.style.display='none'">
+            <div class="absolute inset-0 bg-gradient-to-r from-slate-100 via-slate-100/85 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-100 via-transparent to-slate-100/60"></div>
         </div>
 
         <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full py-12 md:py-20">
             <div class="max-w-2xl">
-                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-accent/15 border border-brand-accent/30 text-brand-accent text-xs font-semibold tracking-wide uppercase mb-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-accent/10 border border-brand-accent/30 text-brand-accent text-xs font-semibold tracking-wide uppercase mb-6">
                     <span>Спецпредложение месяца</span>
                     <span class="w-1 h-1 rounded-full bg-brand-accent"></span>
                     <span>Выгода до 450 000 ₽</span>
                 </div>
-                
-                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.1] tracking-tight mb-6">
-                    Автомобили нового поколения <span class="text-transparent bg-clip-text bg-gradient-to-r from-white to-slate-400">в наличии</span>
+
+                <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-brand-ink leading-[1.1] tracking-tight mb-6">
+                    Автомобили нового поколения <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-blue-700">в наличии</span>
                 </h1>
-                
-                <p class="text-base sm:text-lg text-slate-300 leading-relaxed mb-8 max-w-xl">
+
+                <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
                     Официальный дилерский центр. Полная предпродажная подготовка, официальная гарантия до 5 лет, честный Трейд-ин и оформление сделки за 1 день.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-4 mb-12">
-                    <a href="#catalog" class="inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accentHover text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-brand-accent/25 transition-all hover:-translate-y-0.5">
+                    <a href="#catalog" class="inline-flex items-center justify-center gap-2 bg-brand-accent hover:bg-brand-accentHover text-white font-semibold px-8 py-4 rounded-xl shadow-lg shadow-blue-500/25 transition-all hover:-translate-y-0.5">
                         <span>Выбрать автомобиль</span>
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                     </a>
-                    <button onclick="openModal('Запись на тест-драйв')" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/15 backdrop-blur-sm text-white font-semibold px-8 py-4 rounded-xl border border-white/15 transition-all">
+                    <button onclick="openModal('Запись на тест-драйв')" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-brand-ink font-semibold px-8 py-4 rounded-xl border border-brand-soft shadow-sm transition-all">
                         <svg class="w-5 h-5 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         <span>Пройти тест-драйв</span>
                     </button>
                 </div>
 
-                <!-- Ключевые показатели (УТП) -->
-                <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-white/10">
+                <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-brand-soft">
                     <div>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">140+</div>
-                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Авто с ПТС в салоне</div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-brand-ink">140+</div>
+                        <div class="text-xs sm:text-sm text-brand-muted mt-1">Авто с ПТС в салоне</div>
                     </div>
                     <div>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">от 0.1%</div>
-                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Ставка по автокредиту</div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-brand-ink">от 0.1%</div>
+                        <div class="text-xs sm:text-sm text-brand-muted mt-1">Ставка по автокредиту</div>
                     </div>
                     <div>
-                        <div class="font-display font-bold text-2xl sm:text-3xl text-white">5 лет</div>
-                        <div class="text-xs sm:text-sm text-slate-400 mt-1">Гарантия и сервис</div>
+                        <div class="font-display font-bold text-2xl sm:text-3xl text-brand-ink">5 лет</div>
+                        <div class="text-xs sm:text-sm text-brand-muted mt-1">Гарантия и сервис</div>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Быстрый подбор автомобиля (Фильтр-бар) -->
     <section class="relative z-20 -mt-8 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="bg-brand-card border border-white/10 rounded-2xl p-6 shadow-2xl">
+        <div class="bg-brand-card border border-brand-soft rounded-2xl p-6 shadow-xl">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
                 <div>
-                    <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Тип кузова</label>
-                    <select id="filter-body" class="w-full bg-brand-dark border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
+                    <label class="block text-xs font-medium text-brand-muted uppercase tracking-wider mb-2">Тип кузова</label>
+                    <select id="filter-body" class="w-full bg-white border border-slate-300 text-brand-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
                         <option value="all">Все типы кузова</option>
                         <option value="suv">Кроссоверы и SUV</option>
                         <option value="sedan">Бизнес-седаны</option>
                         <option value="electric">Электромобили / Гибриды</option>
+                        <option value="coupe">Купе / Спорткары</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Привод</label>
-                    <select id="filter-drive" class="w-full bg-brand-dark border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
+                    <label class="block text-xs font-medium text-brand-muted uppercase tracking-wider mb-2">Привод</label>
+                    <select id="filter-drive" class="w-full bg-white border border-slate-300 text-brand-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
                         <option value="all">Любой привод</option>
                         <option value="awd">Полный (4WD / AWD)</option>
-                        <option value="fwd">Передний / Задний</option>
+                        <option value="rwd">Задний (RWD)</option>
+                        <option value="fwd">Передний (FWD)</option>
                     </select>
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-slate-400 uppercase tracking-wider mb-2">Бюджет до</label>
-                    <select id="filter-price" class="w-full bg-brand-dark border border-slate-700 text-white rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
+                    <label class="block text-xs font-medium text-brand-muted uppercase tracking-wider mb-2">Бюджет до</label>
+                    <select id="filter-price" class="w-full bg-white border border-slate-300 text-brand-ink rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-brand-accent transition-colors">
                         <option value="99999999">Без ограничений</option>
                         <option value="3500000">До 3 500 000 ₽</option>
                         <option value="5000000">До 5 000 000 ₽</option>
                         <option value="8000000">До 8 000 000 ₽</option>
+                        <option value="12000000">До 12 000 000 ₽</option>
                     </select>
                 </div>
                 <button onclick="applyFilters()" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2">
@@ -245,76 +214,63 @@
         </div>
     </section>
 
-    <!-- Каталог автомобилей в наличии -->
     <section id="catalog" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
                 <span class="text-brand-accent font-semibold text-sm uppercase tracking-wider">Актуальный склад</span>
-                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Автомобили в наличии</h2>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-ink mt-1">Автомобили в наличии</h2>
             </div>
-            <!-- Вкладки категорий -->
             <div class="flex flex-wrap gap-2" id="category-tabs">
                 <button data-cat="all" class="cat-btn active px-4 py-2 rounded-lg text-sm font-medium bg-brand-accent text-white transition-all">Все модели</button>
-                <button data-cat="suv" class="cat-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card text-slate-300 hover:text-white border border-white/5 transition-all">Кроссоверы</button>
-                <button data-cat="sedan" class="cat-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card text-slate-300 hover:text-white border border-white/5 transition-all">Седаны</button>
-                <button data-cat="electric" class="cat-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card text-slate-300 hover:text-white border border-white/5 transition-all">Электро и Гибриды</button>
+                <button data-cat="suv" class="cat-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card text-slate-600 hover:text-brand-ink border border-brand-soft transition-all">Кроссоверы</button>
+                <button data-cat="sedan" class="cat-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card text-slate-600 hover:text-brand-ink border border-brand-soft transition-all">Седаны</button>
+                <button data-cat="electric" class="cat-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card text-slate-600 hover:text-brand-ink border border-brand-soft transition-all">Электро и Гибриды</button>
+                <button data-cat="coupe" class="cat-btn px-4 py-2 rounded-lg text-sm font-medium bg-brand-card text-slate-600 hover:text-brand-ink border border-brand-soft transition-all">Купе / Спорт</button>
             </div>
         </div>
 
-        <!-- Сетка карточек автомобилей (рендерится через JS) -->
-        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Карточки будут добавлены скриптом -->
-        </div>
+        <div id="cars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-        <!-- Сообщение если ничего не найдено -->
-        <div id="empty-state" class="hidden text-center py-16 bg-brand-card rounded-2xl border border-white/5">
-            <p class="text-slate-400 text-lg mb-4">По выбранным параметрам автомобилей не найдено.</p>
+        <div id="empty-state" class="hidden text-center py-16 bg-brand-card rounded-2xl border border-brand-soft">
+            <p class="text-brand-muted text-lg mb-4">По выбранным параметрам автомобилей не найдено.</p>
             <button onclick="resetFilters()" class="text-brand-accent hover:underline font-medium">Сбросить фильтры</button>
         </div>
     </section>
 
-    <!-- Блок Трейд-ин и Кредитный калькулятор -->
-    <section id="calculator" class="py-20 bg-brand-card/50 border-y border-white/5">
+    <section id="calculator" class="py-20 bg-slate-50 border-y border-brand-soft">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-                
-                <!-- Левая колонка: Калькулятор -->
-                <div class="lg:col-span-7 bg-brand-card border border-white/10 rounded-3xl p-6 sm:p-10 shadow-xl">
+                <div class="lg:col-span-7 bg-brand-card border border-brand-soft rounded-3xl p-6 sm:p-10 shadow-xl">
                     <span class="text-brand-accent font-semibold text-xs uppercase tracking-wider">Финансовый сервис</span>
-                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white mt-1 mb-6">Рассчитайте комфортный платеж</h2>
-                    
-                    <div class="space-y-6">
-                        <!-- Стоимость авто -->
-                        <div>
-                            <div class="flex justify-between text-sm mb-2">
-                                <span class="text-slate-400">Стоимость автомобиля</span>
-                                <span class="font-bold text-white text-base" id="calc-price-val">4 500 000 ₽</span>
-                            </div>
-                            <input type="range" id="calc-price" min="2000000" max="10000000" step="100000" value="4500000" class="w-full">
-                        </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-brand-ink mt-1 mb-6">Рассчитайте комфортный платеж</h2>
 
-                        <!-- Первоначальный взнос -->
+                    <div class="space-y-6">
                         <div>
                             <div class="flex justify-between text-sm mb-2">
-                                <span class="text-slate-400">Первоначальный взнос (<span id="calc-down-percent">30</span>%)</span>
-                                <span class="font-bold text-white text-base" id="calc-down-val">1 350 000 ₽</span>
+                                <span class="text-brand-muted">Стоимость автомобиля</span>
+                                <span class="font-bold text-brand-ink text-base" id="calc-price-val">4 500 000 ₽</span>
+                            </div>
+                            <input type="range" id="calc-price" min="2000000" max="12000000" step="100000" value="4500000" class="w-full">
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-sm mb-2">
+                                <span class="text-brand-muted">Первоначальный взнос (<span id="calc-down-percent">30</span>%)</span>
+                                <span class="font-bold text-brand-ink text-base" id="calc-down-val">1 350 000 ₽</span>
                             </div>
                             <input type="range" id="calc-down" min="10" max="80" step="5" value="30" class="w-full">
                         </div>
-
-                        <!-- Срок кредита -->
                         <div>
                             <div class="flex justify-between text-sm mb-2">
-                                <span class="text-slate-400">Срок кредитования</span>
-                                <span class="font-bold text-white text-base" id="calc-term-val">60 мес. (5 лет)</span>
+                                <span class="text-brand-muted">Срок кредитования</span>
+                                <span class="font-bold text-brand-ink text-base" id="calc-term-val">60 мес. (5 лет)</span>
                             </div>
                             <input type="range" id="calc-term" min="12" max="84" step="12" value="60" class="w-full">
                         </div>
                     </div>
 
-                    <div class="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="mt-8 pt-6 border-t border-brand-soft flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
-                            <span class="text-xs text-slate-400 block">Ежемесячный платеж от:</span>
+                            <span class="text-xs text-brand-muted block">Ежемесячный платеж от:</span>
                             <span class="font-display font-extrabold text-3xl text-brand-accent" id="calc-monthly">59 400 ₽/мес</span>
                         </div>
                         <button onclick="openModal('Одобрение кредита по расчету')" class="bg-brand-accent hover:bg-brand-accentHover text-white font-semibold px-6 py-3.5 rounded-xl transition-all">
@@ -323,110 +279,100 @@
                     </div>
                 </div>
 
-                <!-- Правая колонка: Трейд-ин и преимущества -->
                 <div id="tradein" class="lg:col-span-5 space-y-6">
-                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-white">Обменяйте ваш авто по программе Trade-In</h3>
-                    <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+                    <h3 class="font-display font-bold text-2xl sm:text-3xl text-brand-ink">Обменяйте ваш авто по программе Trade-In</h3>
+                    <p class="text-brand-muted text-sm sm:text-base leading-relaxed">
                         Оценим ваш текущий автомобиль за 30 минут по рыночной стоимости и предоставим дополнительную скидку на покупку нового.
                     </p>
-
                     <div class="space-y-4">
-                        <div class="flex items-start gap-4 bg-brand-dark/60 p-4 rounded-xl border border-white/5">
-                            <div class="w-10 h-10 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0 font-bold">01</div>
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-xl border border-brand-soft shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center shrink-0 font-bold">01</div>
                             <div>
-                                <h4 class="font-semibold text-white text-sm">Бесплатная диагностика</h4>
-                                <p class="text-xs text-slate-400 mt-1">Прозрачная оценка по 120 пунктам в присутствии владельца.</p>
+                                <h4 class="font-semibold text-brand-ink text-sm">Бесплатная диагностика</h4>
+                                <p class="text-xs text-brand-muted mt-1">Прозрачная оценка по 120 пунктам в присутствии владельца.</p>
                             </div>
                         </div>
-                        <div class="flex items-start gap-4 bg-brand-dark/60 p-4 rounded-xl border border-white/5">
-                            <div class="w-10 h-10 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0 font-bold">02</div>
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-xl border border-brand-soft shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center shrink-0 font-bold">02</div>
                             <div>
-                                <h4 class="font-semibold text-white text-sm">В зачет первоначального взноса</h4>
-                                <p class="text-xs text-slate-400 mt-1">Ваш автомобиль может стать 100% первоначальным взносом по кредиту.</p>
+                                <h4 class="font-semibold text-brand-ink text-sm">В зачет первоначального взноса</h4>
+                                <p class="text-xs text-brand-muted mt-1">Ваш автомобиль может стать 100% первоначальным взносом по кредиту.</p>
                             </div>
                         </div>
-                        <div class="flex items-start gap-4 bg-brand-dark/60 p-4 rounded-xl border border-white/5">
-                            <div class="w-10 h-10 rounded-lg bg-brand-accent/15 text-brand-accent flex items-center justify-center shrink-0 font-bold">03</div>
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-xl border border-brand-soft shadow-sm">
+                            <div class="w-10 h-10 rounded-lg bg-brand-accent/10 text-brand-accent flex items-center justify-center shrink-0 font-bold">03</div>
                             <div>
-                                <h4 class="font-semibold text-white text-sm">Юридическая чистота</h4>
-                                <p class="text-xs text-slate-400 mt-1">Берем на себя снятие с учета в ГИБДД и полное оформление документов.</p>
+                                <h4 class="font-semibold text-brand-ink text-sm">Юридическая чистота</h4>
+                                <p class="text-xs text-brand-muted mt-1">Берем на себя снятие с учета в ГИБДД и полное оформление документов.</p>
                             </div>
                         </div>
                     </div>
-
-                    <button onclick="openModal('Оценка авто по Trade-In')" class="w-full sm:w-auto border border-white/20 hover:border-white text-white font-medium px-6 py-3 rounded-xl transition-colors">
+                    <button onclick="openModal('Оценка авто по Trade-In')" class="w-full sm:w-auto border border-slate-300 hover:border-brand-accent text-brand-ink font-medium px-6 py-3 rounded-xl transition-colors">
                         Оценить свой автомобиль
                     </button>
                 </div>
-
             </div>
         </div>
     </section>
 
-    <!-- Блок О салоне / Преимущества -->
     <section id="about" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center max-w-2xl mx-auto mb-14">
             <span class="text-brand-accent font-semibold text-sm uppercase tracking-wider">Почему выбирают нас</span>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">Сервис премиального уровня</h2>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-brand-ink mt-1">Сервис премиального уровня</h2>
         </div>
-
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="bg-brand-card border border-white/5 p-6 rounded-2xl hover:border-brand-accent/40 transition-colors">
+            <div class="bg-brand-card border border-brand-soft p-6 rounded-2xl hover:border-brand-accent/50 transition-colors shadow-sm">
                 <div class="w-12 h-12 rounded-xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-4">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
                 </div>
-                <h3 class="font-semibold text-lg text-white mb-2">Гарантия на все узлы</h3>
-                <p class="text-sm text-slate-400">Собственный сертифицированный техцентр и склад оригинальных запчастей.</p>
+                <h3 class="font-semibold text-lg text-brand-ink mb-2">Гарантия на все узлы</h3>
+                <p class="text-sm text-brand-muted">Собственный сертифицированный техцентр и склад оригинальных запчастей.</p>
             </div>
-
-            <div class="bg-brand-card border border-white/5 p-6 rounded-2xl hover:border-brand-accent/40 transition-colors">
+            <div class="bg-brand-card border border-brand-soft p-6 rounded-2xl hover:border-brand-accent/50 transition-colors shadow-sm">
                 <div class="w-12 h-12 rounded-xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-4">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
-                <h3 class="font-semibold text-lg text-white mb-2">Выдача за 2 часа</h3>
-                <p class="text-sm text-slate-400">Все автомобили прошли предпродажную подготовку и готовы к выезду с ПТС.</p>
+                <h3 class="font-semibold text-lg text-brand-ink mb-2">Выдача за 2 часа</h3>
+                <p class="text-sm text-brand-muted">Все автомобили прошли предпродажную подготовку и готовы к выезду с ПТС.</p>
             </div>
-
-            <div class="bg-brand-card border border-white/5 p-6 rounded-2xl hover:border-brand-accent/40 transition-colors">
+            <div class="bg-brand-card border border-brand-soft p-6 rounded-2xl hover:border-brand-accent/50 transition-colors shadow-sm">
                 <div class="w-12 h-12 rounded-xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-4">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
                 </div>
-                <h3 class="font-semibold text-lg text-white mb-2">15 банков-партнеров</h3>
-                <p class="text-sm text-slate-400">Одобрение по двум документам без скрытых комиссий и навязанных услуг.</p>
+                <h3 class="font-semibold text-lg text-brand-ink mb-2">15 банков-партнеров</h3>
+                <p class="text-sm text-brand-muted">Одобрение по двум документам без скрытых комиссий и навязанных услуг.</p>
             </div>
-
-            <div class="bg-brand-card border border-white/5 p-6 rounded-2xl hover:border-brand-accent/40 transition-colors">
+            <div class="bg-brand-card border border-brand-soft p-6 rounded-2xl hover:border-brand-accent/50 transition-colors shadow-sm">
                 <div class="w-12 h-12 rounded-xl bg-brand-accent/10 text-brand-accent flex items-center justify-center mb-4">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </div>
-                <h3 class="font-semibold text-lg text-white mb-2">Подарки при покупке</h3>
-                <p class="text-sm text-slate-400">Комплект зимней резины, КАСКО или защитная оклейка кузова на выбор.</p>
+                <h3 class="font-semibold text-lg text-brand-ink mb-2">Подарки при покупке</h3>
+                <p class="text-sm text-brand-muted">Комплект зимней резины, КАСКО или защитная оклейка кузова на выбор.</p>
             </div>
         </div>
     </section>
 
-    <!-- Контакты и Футер -->
-    <footer id="contacts" class="bg-brand-card border-t border-white/10 pt-16 pb-8">
+    <footer id="contacts" class="bg-brand-card border-t border-brand-soft pt-16 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-brand-soft">
                 <div class="lg:col-span-5 space-y-4">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-lg bg-brand-accent flex items-center justify-center">
                             <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                         </div>
-                        <span class="font-display font-extrabold text-xl tracking-wider text-white">AURA MOTORS</span>
+                        <span class="font-display font-extrabold text-xl tracking-wider text-brand-ink">AURA MOTORS</span>
                     </div>
-                    <p class="text-sm text-slate-400 max-w-sm">
+                    <p class="text-sm text-brand-muted max-w-sm">
                         Официальный автосалон новых автомобилей и автомобилей с пробегом. Индивидуальный подход к каждому клиенту.
                     </p>
-                    <div class="pt-2 space-y-2 text-sm text-slate-300">
+                    <div class="pt-2 space-y-2 text-sm text-slate-600">
                         <p class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-                            <span>г. Новосибирск, ул. Большевистская, 131</span>
+                            <span>г. Кемерово, проспект Советский, 73, офис 2230</span>
                         </p>
                         <p class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            <a href="tel:+78005553535" class="hover:text-white">+7 (800) 555-35-35</a>
+                            <a href="tel:88002500707" class="hover:text-brand-accent">8 800 250-07-07</a>
                         </p>
                         <p class="flex items-center gap-2">
                             <svg class="w-4 h-4 text-brand-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
@@ -435,13 +381,20 @@
                     </div>
                 </div>
 
-                <!-- Форма быстрой связи -->
-                <div class="lg:col-span-7 bg-brand-dark border border-white/5 rounded-2xl p-6 sm:p-8">
-                    <h3 class="font-display font-bold text-xl text-white mb-2">Остались вопросы или нужен подбор?</h3>
-                    <p class="text-sm text-slate-400 mb-6">Оставьте контакты — мы пришлем актуальный прайс-лист с закрытыми скидками в WhatsApp или Telegram.</p>
-                    <form onsubmit="handleFormSubmit(event, 'Запрос прайс-листа')" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                        <input type="text" required placeholder="Ваше имя" class="bg-brand-card border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent">
-                        <input type="tel" required placeholder="+7 (___) ___-__-__" class="bg-brand-card border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent">
+                <div class="lg:col-span-7 bg-slate-50 border border-brand-soft rounded-2xl p-6 sm:p-8">
+                    <h3 class="font-display font-bold text-xl text-brand-ink mb-2">Остались вопросы или нужен подбор?</h3>
+                    <p class="text-sm text-brand-muted mb-6">Оставьте контакты — мы пришлем актуальный прайс-лист с закрытыми скидками в WhatsApp или Telegram.</p>
+                    <form id="price-form" onsubmit="handleFormSubmit(event, 'Запрос прайс-листа')" class="grid grid-cols-1 sm:grid-cols-3 gap-4" novalidate>
+                        <div>
+                            <input type="text" name="name" required placeholder="Роман"
+                                   class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-brand-ink placeholder-slate-400 focus:outline-none focus:border-brand-accent transition-colors">
+                            <p class="error-text" data-error-for="name">Введите имя (минимум 2 буквы)</p>
+                        </div>
+                        <div>
+                            <input type="tel" name="phone" required placeholder="+7 (___) ___-__-__"
+                                   class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-brand-ink placeholder-slate-400 focus:outline-none focus:border-brand-accent transition-colors">
+                            <p class="error-text" data-error-for="phone">Введите корректный номер телефона</p>
+                        </div>
                         <button type="submit" class="bg-brand-accent hover:bg-brand-accentHover text-white font-semibold py-3 px-6 rounded-xl transition-colors">
                             Получить прайс
                         </button>
@@ -452,31 +405,34 @@
             <div class="pt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
                 <p>© 2026 AURA MOTORS. Все права защищены. Информация на сайте не является публичной офертой.</p>
                 <div class="flex gap-6">
-                    <a href="#" class="hover:text-slate-300">Политика конфиденциальности</a>
-                    <a href="#" class="hover:text-slate-300">Условия кредитования</a>
+                    <a href="#" class="hover:text-brand-accent">Политика конфиденциальности</a>
+                    <a href="#" class="hover:text-brand-accent">Условия кредитования</a>
                 </div>
             </div>
         </div>
     </footer>
 
-    <!-- Модальное окно заявки -->
-    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-brand-card border border-white/10 rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
-            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1">
+    <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+        <div class="bg-brand-card border border-brand-soft rounded-2xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-brand-ink p-1">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
             <span class="text-brand-accent text-xs font-semibold uppercase tracking-wider">Онлайн-заявка</span>
-            <h3 id="modal-title" class="font-display font-bold text-2xl text-white mt-1 mb-2">Записаться на тест-драйв</h3>
-            <p class="text-sm text-slate-400 mb-6">Заполните форму, чтобы забронировать удобное время визита или зафиксировать цену.</p>
-            
-            <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+            <h3 id="modal-title" class="font-display font-bold text-2xl text-brand-ink mt-1 mb-2">Записаться на тест-драйв</h3>
+            <p class="text-sm text-brand-muted mb-6">Заполните форму, чтобы забронировать удобное время визита или зафиксировать цену.</p>
+
+            <form id="modal-form" onsubmit="handleFormSubmit(event)" class="space-y-4" novalidate>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1">Ваше имя</label>
-                    <input type="text" required placeholder="Александр" class="w-full bg-brand-dark border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent">
+                    <label class="block text-xs text-brand-muted mb-1">Ваше имя</label>
+                    <input type="text" name="name" required placeholder="Роман"
+                           class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-brand-ink placeholder-slate-400 focus:outline-none focus:border-brand-accent transition-colors">
+                    <p class="error-text" data-error-for="name">Введите имя (минимум 2 буквы)</p>
                 </div>
                 <div>
-                    <label class="block text-xs text-slate-400 mb-1">Телефон</label>
-                    <input type="tel" required placeholder="+7 (999) 000-00-00" class="w-full bg-brand-dark border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brand-accent">
+                    <label class="block text-xs text-brand-muted mb-1">Телефон</label>
+                    <input type="tel" name="phone" required placeholder="+7 (999) 000-00-00"
+                           class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-brand-ink placeholder-slate-400 focus:outline-none focus:border-brand-accent transition-colors">
+                    <p class="error-text" data-error-for="phone">Введите корректный номер телефона</p>
                 </div>
                 <button type="submit" class="w-full bg-brand-accent hover:bg-brand-accentHover text-white font-semibold py-3.5 rounded-xl transition-colors mt-2">
                     Отправить заявку
@@ -486,7 +442,7 @@
     </div>
 
     <script>
-        // База данных автомобилей для демонстрации
+        // Локальные изображения из папки images/
         const carsData = [
             {
                 id: 1,
@@ -499,7 +455,7 @@
                 power: "249 л.с.",
                 engine: "2.5 л / Бензин",
                 badge: "Хит продаж",
-                image: "https://images.unsplash.com/photo-1712214910040-1f7f5925b16a?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                image: "images/genesis-g80.jpg"
             },
             {
                 id: 2,
@@ -512,7 +468,7 @@
                 power: "220 л.с.",
                 engine: "2.0 л / Бензин",
                 badge: "В наличии с ПТС",
-                image: "https://images.unsplash.com/photo-1760713170685-b67abc3be5ad?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                image: "images/vw-tiguan.jpg"
             },
             {
                 id: 3,
@@ -525,7 +481,7 @@
                 power: "325 л.с.",
                 engine: "Электро / 610 км",
                 badge: "Кредит 0.1%",
-                image: "https://images.unsplash.com/photo-1753238744284-c08d61271738?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                image: "images/hyundai-ioniq6.jpg"
             },
             {
                 id: 4,
@@ -538,7 +494,7 @@
                 power: "250 л.с.",
                 engine: "2.0 л / Гибрид",
                 badge: "Выгода 350 000 ₽",
-                image: "https://images.unsplash.com/photo-1746599498532-7017d43306c7?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                image: "images/volvo-xc60.jpg"
             },
             {
                 id: 5,
@@ -551,7 +507,7 @@
                 power: "476 л.с.",
                 engine: "Электро / 488 км",
                 badge: "Эксклюзив",
-                image: "https://images.unsplash.com/photo-1674110958136-40fd83adc9e3?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                image: "images/audi-etron-gt.jpg"
             },
             {
                 id: 6,
@@ -564,13 +520,90 @@
                 power: "194 л.с.",
                 engine: "2.5 л / Бензин",
                 badge: "Выбор года",
-                image: "https://images.unsplash.com/photo-1740336600015-e5dc877d6184?fm=jpg&q=60&w=3000&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D"
+                image: "images/kia-k5.jpg"
+            },
+            {
+                id: 7,
+                name: "Ford Mustang GT 5.0",
+                category: "coupe",
+                drive: "rwd",
+                price: 7200000,
+                oldPrice: 7800000,
+                year: 2026,
+                power: "450 л.с.",
+                engine: "5.0 л V8 / Бензин",
+                badge: "Легенда",
+                image: "images/ford-mustang.jpg"
+            },
+            {
+                id: 8,
+                name: "Chevrolet Camaro SS",
+                category: "coupe",
+                drive: "rwd",
+                price: 6890000,
+                oldPrice: 7400000,
+                year: 2026,
+                power: "453 л.с.",
+                engine: "6.2 л V8 / Бензин",
+                badge: "Американская мощь",
+                image: "images/chevrolet-camaro.jpg"
+            },
+            {
+                id: 9,
+                name: "Toyota Camry 3.5 V6",
+                category: "sedan",
+                drive: "fwd",
+                price: 3790000,
+                oldPrice: 4050000,
+                year: 2026,
+                power: "249 л.с.",
+                engine: "3.5 л V6 / Бензин",
+                badge: "Народный выбор",
+                image: "images/toyota-camry.jpg"
+            },
+            {
+                id: 10,
+                name: "Mercedes-AMG GT 63",
+                category: "coupe",
+                drive: "awd",
+                price: 14800000,
+                oldPrice: 15900000,
+                year: 2026,
+                power: "585 л.с.",
+                engine: "4.0 л V8 Biturbo",
+                badge: "Гран-туризмо",
+                image: "images/mercedes-amg-gt.jpg"
+            },
+            {
+                id: 11,
+                name: "BMW M4 Competition",
+                category: "coupe",
+                drive: "rwd",
+                price: 9650000,
+                oldPrice: 10250000,
+                year: 2026,
+                power: "510 л.с.",
+                engine: "3.0 л / Biturbo",
+                badge: "Драйв",
+                image: "images/bmw-m4.jpg"
+            },
+            {
+                id: 12,
+                name: "Porsche 911 Carrera",
+                category: "coupe",
+                drive: "awd",
+                price: 13200000,
+                oldPrice: 14100000,
+                year: 2026,
+                power: "394 л.с.",
+                engine: "3.0 л / Оппозитный",
+                badge: "Икона стиля",
+                image: "images/porsche-911.jpg"
             }
         ];
 
         const formatPrice = (num) => num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
 
-        // Рендер карточек автомобилей
         function renderCars(list) {
             const grid = document.getElementById('cars-grid');
             const empty = document.getElementById('empty-state');
@@ -584,37 +617,37 @@
 
             list.forEach(car => {
                 const card = document.createElement('div');
-                card.className = "bg-brand-card border border-white/10 rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-brand-accent/50 transition-all duration-300";
+                card.className = "bg-brand-card border border-brand-soft rounded-2xl overflow-hidden flex flex-col justify-between group hover:border-brand-accent/60 transition-all duration-300 shadow-sm";
                 card.innerHTML = `
                     <div>
-                        <div class="relative h-52 overflow-hidden bg-slate-900">
-                            <img src="${car.image}" alt="${car.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
-                            <span class="absolute top-3 left-3 bg-brand-dark/80 backdrop-blur-md text-white text-xs font-medium px-3 py-1 rounded-full border border-white/10">
+                        <div class="relative h-52 overflow-hidden bg-slate-100">
+                            <img src="${car.image}" alt="${car.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.style.display='none'; this.parentElement.classList.add('flex','items-center','justify-center'); this.parentElement.innerHTML='<span class=\\'text-slate-400 text-sm\\'>Фото недоступно</span>';">
+                            <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-md text-brand-ink text-xs font-medium px-3 py-1 rounded-full border border-brand-soft">
                                 ${car.badge}
                             </span>
                         </div>
                         <div class="p-6">
                             <div class="flex justify-between items-start gap-2 mb-2">
-                                <h3 class="font-display font-bold text-xl text-white">${car.name}</h3>
-                                <span class="text-xs text-slate-400 bg-white/5 px-2 py-1 rounded">${car.year} г.</span>
+                                <h3 class="font-display font-bold text-xl text-brand-ink">${car.name}</h3>
+                                <span class="text-xs text-brand-muted bg-slate-100 px-2 py-1 rounded">${car.year} г.</span>
                             </div>
-                            <div class="flex flex-wrap gap-2 text-xs text-slate-400 mb-5">
-                                <span class="bg-brand-dark px-2.5 py-1 rounded-md border border-white/5">${car.engine}</span>
-                                <span class="bg-brand-dark px-2.5 py-1 rounded-md border border-white/5">${car.power}</span>
-                                <span class="bg-brand-dark px-2.5 py-1 rounded-md border border-white/5">${car.drive === 'awd' ? 'Полный привод' : 'Передний привод'}</span>
+                            <div class="flex flex-wrap gap-2 text-xs text-brand-muted mb-5">
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-md border border-brand-soft">${car.engine}</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-md border border-brand-soft">${car.power}</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-md border border-brand-soft">${car.drive === 'awd' ? 'Полный привод' : car.drive === 'rwd' ? 'Задний привод' : 'Передний привод'}</span>
                             </div>
                         </div>
                     </div>
-                    <div class="px-6 pb-6 pt-4 border-t border-white/5">
+                    <div class="px-6 pb-6 pt-4 border-t border-brand-soft">
                         <div class="mb-4">
-                            <span class="text-xs text-slate-500 line-through block">${formatPrice(car.oldPrice)}</span>
-                            <span class="font-display font-extrabold text-2xl text-white">${formatPrice(car.price)}</span>
+                            <span class="text-xs text-slate-400 line-through block">${formatPrice(car.oldPrice)}</span>
+                            <span class="font-display font-extrabold text-2xl text-brand-ink">${formatPrice(car.price)}</span>
                         </div>
                         <div class="grid grid-cols-2 gap-2.5">
                             <button onclick="openModal('Бронь: ${car.name}')" class="bg-brand-accent hover:bg-brand-accentHover text-white text-xs font-semibold py-3 px-3 rounded-xl transition-colors">
                                 Забронировать
                             </button>
-                            <button onclick="openModal('Тест-драйв: ${car.name}')" class="bg-white/5 hover:bg-white/10 text-white text-xs font-semibold py-3 px-3 rounded-xl border border-white/10 transition-colors">
+                            <button onclick="openModal('Тест-драйв: ${car.name}')" class="bg-slate-100 hover:bg-slate-200 text-brand-ink text-xs font-semibold py-3 px-3 rounded-xl border border-brand-soft transition-colors">
                                 Тест-драйв
                             </button>
                         </div>
@@ -624,14 +657,13 @@
             });
         }
 
-        // Фильтрация по вкладкам
         document.querySelectorAll('.cat-btn').forEach(btn => {
             btn.addEventListener('click', (e) => {
                 document.querySelectorAll('.cat-btn').forEach(b => {
                     b.classList.remove('bg-brand-accent', 'text-white');
-                    b.classList.add('bg-brand-card', 'text-slate-300');
+                    b.classList.add('bg-brand-card', 'text-slate-600');
                 });
-                e.target.classList.remove('bg-brand-card', 'text-slate-300');
+                e.target.classList.remove('bg-brand-card', 'text-slate-600');
                 e.target.classList.add('bg-brand-accent', 'text-white');
 
                 const cat = e.target.getAttribute('data-cat');
@@ -643,7 +675,6 @@
             });
         });
 
-        // Фильтрация из верхнего блока
         function applyFilters() {
             const body = document.getElementById('filter-body').value;
             const drive = document.getElementById('filter-drive').value;
@@ -667,7 +698,6 @@
             renderCars(carsData);
         }
 
-        // Логика кредитного калькулятора
         const priceSlider = document.getElementById('calc-price');
         const downSlider = document.getElementById('calc-down');
         const termSlider = document.getElementById('calc-term');
@@ -679,7 +709,6 @@
 
             const downAmount = Math.round(price * (downPercent / 100));
             const loanAmount = price - downAmount;
-            // Условная ставка 4.9% годовых по партнерской программе
             const monthlyRate = 0.049 / 12;
             const monthlyPayment = Math.round(
                 (loanAmount * monthlyRate) / (1 - Math.pow(1 + monthlyRate, -term))
@@ -696,7 +725,6 @@
         downSlider.addEventListener('input', updateCalculator);
         termSlider.addEventListener('input', updateCalculator);
 
-        // Модальное окно и уведомления
         function openModal(titleText) {
             document.getElementById('modal-title').textContent = titleText;
             const modal = document.getElementById('modal');
@@ -710,24 +738,110 @@
             modal.classList.remove('flex');
         }
 
-        function handleFormSubmit(e) {
+        function showError(input, message) {
+            input.classList.add('field-error');
+            const errorEl = input.parentElement.querySelector('.error-text');
+            if (errorEl) {
+                errorEl.textContent = message;
+                errorEl.classList.add('show');
+            }
+        }
+
+        function clearError(input) {
+            input.classList.remove('field-error');
+            const errorEl = input.parentElement.querySelector('.error-text');
+            if (errorEl) errorEl.classList.remove('show');
+        }
+
+        function validateName(input) {
+            const value = input.value.trim();
+            if (value.length < 2) {
+                showError(input, 'Введите имя (минимум 2 буквы)');
+                return false;
+            }
+            if (!/^[А-Яа-яЁёA-Za-z\s-]+$/.test(value)) {
+                showError(input, 'Имя может содержать только буквы');
+                return false;
+            }
+            clearError(input);
+            return true;
+        }
+
+        function validatePhone(input) {
+            const digits = input.value.replace(/\D/g, '');
+            if (digits.length < 10) {
+                showError(input, 'Введите корректный номер телефона');
+                return false;
+            }
+            if (digits.length > 11) {
+                showError(input, 'Слишком длинный номер');
+                return false;
+            }
+            clearError(input);
+            return true;
+        }
+
+        function initPhoneMask(input) {
+            input.addEventListener('input', (e) => {
+                let digits = e.target.value.replace(/\D/g, '');
+                if (digits.length > 0 && digits[0] === '8') digits = '7' + digits.slice(1);
+                if (digits.length > 0 && digits[0] !== '7') digits = '7' + digits;
+
+                let formatted = '';
+                if (digits.length > 0) formatted = '+7';
+                if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+                if (digits.length >= 5) formatted += ') ' + digits.slice(4, 7);
+                if (digits.length >= 8) formatted += '-' + digits.slice(7, 9);
+                if (digits.length >= 10) formatted += '-' + digits.slice(9, 11);
+
+                e.target.value = formatted;
+            });
+        }
+
+        document.querySelectorAll('input[type="tel"]').forEach(initPhoneMask);
+
+        document.querySelectorAll('input[name="name"]').forEach(input => {
+            input.addEventListener('blur', () => validateName(input));
+            input.addEventListener('input', () => clearError(input));
+        });
+
+        document.querySelectorAll('input[name="phone"]').forEach(input => {
+            input.addEventListener('blur', () => validatePhone(input));
+            input.addEventListener('input', () => clearError(input));
+        });
+
+        function handleFormSubmit(e, toastTitle = 'Заявка принята!') {
             e.preventDefault();
+            const form = e.target;
+            const nameInput = form.querySelector('input[name="name"]');
+            const phoneInput = form.querySelector('input[name="phone"]');
+
+            const isNameValid = validateName(nameInput);
+            const isPhoneValid = validatePhone(phoneInput);
+
+            if (!isNameValid || !isPhoneValid) {
+                if (!isNameValid) nameInput.focus();
+                else if (!isPhoneValid) phoneInput.focus();
+                return;
+            }
+
             closeModal();
-            e.target.reset();
-            
+            form.reset();
+            form.querySelectorAll('.field-error').forEach(el => el.classList.remove('field-error'));
+            form.querySelectorAll('.error-text').forEach(el => el.classList.remove('show'));
+
             const toast = document.getElementById('toast');
+            document.getElementById('toast-title').textContent = toastTitle;
             toast.classList.remove('translate-y-24', 'opacity-0');
             setTimeout(() => {
                 toast.classList.add('translate-y-24', 'opacity-0');
             }, 4000);
         }
 
-        // Мобильное меню
         document.getElementById('mobile-menu-btn').addEventListener('click', () => {
             document.getElementById('mobile-menu').classList.toggle('hidden');
         });
 
-        // Инициализация при загрузке
         renderCars(carsData);
         updateCalculator();
     </script>
